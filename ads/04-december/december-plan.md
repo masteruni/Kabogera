@@ -1,80 +1,61 @@
 # Kabogera Beauty 美: December content plan
 
-Six feed posts (1080×1350, 4:5). Images in `images/` were generated with GPT Image 2.6 (via Higgsfield)
-from the real product photos as references; all text is set in the layouts.
+Six feed posts (1080×1350, 4:5). v2 ("less AI"): images in `images-natural/` are generated in a casual phone-photo style (GPT Image 2.6 via Higgsfield,
+real product photos as references). The first glossy version is kept in `glossy-v1/` and `images-glossy/`.
 Suggested dates. Fill the gaps with earlier posts (`ads/02`, `ads/03`) and the partners-abroad reel (`ads/01`).
 
 | Date | Post | Goal |
-|---|---|---|
-| Thu Dec 4 | 01 · Give the gift of glow | Open the season: the gift set |
-| Tue Dec 9 | 02 · A gift for every glow | Gift guide: one product per person |
-| Sun Dec 14 | 03 · Party season. Glow on. | Party prep: serum + SPF |
-| Fri Dec 19 | 04 · Bringing the glow home | Holiday travel: OFWs, balikbayans, Hong Kong shop |
-| Wed Dec 24 | 05 · Salamat, Kabogeras | Christmas Eve thank-you (no selling) |
-| Wed Dec 31 | 06 · Glow into 2027 | New Year's Eve |
-
-**Before posting:** add order cut-off / delivery dates for Christmas yourself if the shops have them; I left them out rather than guess.
-No prices or promos are shown. If Kabogera runs a December promo, it can be added to posts 01, 02 or 04.
-
----
+|---
 
 ## 01 · Give the gift of glow (Dec 4)
-Give the gift of glow this Christmas. 🎁✨
+Wrapping season is here 🎁
 
-The Perfect Skin Essentials Set: wrapped, ready to give, and made for someone who deserves a little time for herself.
+If you're stuck on what to give this year, the Perfect Skin Essentials Set is an easy yes. Message us to order and we'll help you sort it out.
 
-📩 Message our page to order.
-💳 GCash · GoTyme · Maya (no COD)
+Payment: GCash, GoTyme or Maya (no COD)
 
-#KabogeraBeauty #GiftOfGlow #PerfectSkinEssentials #ChristmasGiftIdeas #PaskoGifts #GlowBeyondPerfect
+#KabogeraBeauty #ChristmasGiftIdeas #PaskoGifts #GlowBeyondPerfect
 
-## 02 · A gift for every glow (Dec 9)
-Still making your Christmas list? We've got you. 🎄
+## 02 · Something for everyone on your list (Dec 9)
+Quick gift guide for this Christmas:
 
-🧼 For the fresh-start friend: Perfect Bar Soap
-💧 For the glow-getter: Ultimate Serum
-☀️ For the always-outdoors tita: Illuminating UV Gel SPF 50
-🌙 For the one who needs rest: Renew & Resurfacing Night Cream
+Bar Soap for the friend who wants a fresh start
+Ultimate Serum for the one who's always chasing that glow
+UV Gel SPF 50 for your tita who's always outside
+Night Cream for the one who really needs her rest
 
-Tag someone who needs to see this list! 👇
-📩 Message our page to order.
+Who's getting what? Tag them 👇 Message us to order.
 
-#KabogeraBeauty #GiftGuide #ChristmasGiftIdeas #ThePerfectSeries #GlowBeyondPerfect
+#KabogeraBeauty #GiftGuide #ChristmasGiftIdeas #GlowBeyondPerfect
 
-## 03 · Party season. Glow on. (Dec 14)
-Christmas parties, reunions, Simbang Gabi… your skin is booked and busy. ✨🎉
+## 03 · Ready for the Christmas party? (Dec 14)
+Office party, barkada reunion, Simbang Gabi, Noche Buena… December is busy.
 
-💧 Ultimate Serum: boosts the look of radiance
-☀️ Illuminating UV Gel SPF 50: for every daytime party
+Our pre-party routine: Ultimate Serum for that radiant look, and UV Gel SPF 50 if the party starts while the sun's still out.
 
-Glow on, Kabogera. 💜
-📩 Message our page to order.
+Message us to order 💜
 
-#KabogeraBeauty #PartySeason #HolidayGlow #UltimateSerum #SPF50 #GlowBeyondPerfect
+#KabogeraBeauty #ChristmasParty #UltimateSerum #SPF50
 
-## 04 · Bringing the glow home (Dec 19)
-Uuwi ka ba ngayong Pasko? ✈️🎄
+## 04 · Isama sa balikbayan box (Dec 19)
+Uuwi ka ba ngayong Pasko? Or nagpapadala ka ng balikbayan box?
 
-Whether you're flying home or welcoming someone back, pack your Perfect Series and bring the glow with you.
+Don't forget to slip some Perfect Series in there. You can order through our Main, NCR, Southern Leyte or Hong Kong shops. Message us and we'll point you to the right one.
 
-🛍️ Shop through our Main, NCR, Southern Leyte or Hong Kong shops.
-📩 Message our page and we'll point you to the right one.
-
-#KabogeraBeauty #UwiNaSaPasko #Balikbayan #OFW #HongKong #GlowBeyondPerfect
+#KabogeraBeauty #BalikbayanBox #OFW #UwiNaSaPasko #HongKong
 
 ## 05 · Salamat, Kabogeras (Dec 24)
-Salamat, Kabogeras. 💜
+Salamat, Kabogeras.
 
-Thank you for glowing with us this year: to our customers, resellers, affiliates and distributors, and everyone who shared their glow stories with us.
+To everyone who bought, shared, sold, or sent us your glow stories this year: thank you. You made this year special for our little team.
 
-From our Kabogera family to yours, Maligayang Pasko! 🌟
+Maligayang Pasko from the whole Kabogera family 🌟
 
-#KabogeraBeauty #MaligayangPasko #MerryChristmas #KabogeraFamily #Salamat
+#KabogeraBeauty #MaligayangPasko #MerryChristmas
 
-## 06 · Glow into 2027 (Dec 31)
-Glow into 2027. 🎆✨
+## 06 · Same ritual, new year (Dec 31)
+No big resolutions needed. Same ritual, new year.
 
-New year, same beautiful ritual: cleanse, exfoliate, treat, protect, renew.
-Here's to a year of taking a little time for yourself. Happy New Year, Kabogeras! 💜
+Thank you for spending 2026 with us. See you in 2027, Kabogeras! 🎆
 
-#KabogeraBeauty #HappyNewYear #Hello2027 #GlowBeyondPerfect #ThePerfectSeries
+#KabogeraBeauty #HappyNewYear #Hello2027 #GlowBeyondPerfect
