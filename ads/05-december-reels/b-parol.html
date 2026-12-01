@@ -1,0 +1,43 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kabogera reel</title><style>
+@font-face { font-family: Serif; src: url("../../brand/fonts/PlayfairDisplay-latin.woff2"); font-weight: 400 900; }
+@font-face { font-family: Sans; src: url("../../brand/fonts/DMSans-latin.woff2"); font-weight: 100 1000; }
+html,body{margin:0;background:#000;height:100%} body{display:flex;align-items:center;justify-content:center} canvas{height:min(100vh,calc(100vw*16/9));aspect-ratio:9/16;display:block}
+</style></head><body><canvas id="c"></canvas><script src="lib.js"></script><script>
+// Reel B · Parol. A gold parol draws itself, lights up, and its ring becomes the KB logo ring.
+const B = { draw: [0.3, 1.9], ring: [0.6, 2.0], fill: 1.7, light: 2.6, tails: [1.2, 2.4], h: 3.0, exit: 5.4, morph: [5.9, 7.3], end: 7.1, END: 11.6 };
+const PC = { x: W / 2, y: 1020 }, R = 300, RR = 380, LOGO_S = 540, RING = { x: W / 2, y: 760 + LOGO_RING.dy * LOGO_S / 512, r: LOGO_RING.r * LOGO_S / 512 };
+const starPts = (cx, cy, r, rot) => Array.from({ length: 10 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5 + rot, q = i % 2 ? r * 0.45 : r; return [cx + Math.cos(a) * q, cy + Math.sin(a) * q]; });
+function strokeProgress(c, path, len, k) { c.setLineDash([len, len]); c.lineDashOffset = len * (1 - k); c.stroke(path); c.setLineDash([]); }
+function render(c, t) {
+  plumField(c, t, W / 2, 980);
+  const km = inOutCubic(prog(t, ...B.morph)), sway = Math.sin(t * 1.4) * 0.035 * (1 - km);
+  const cx = lerp(PC.x, RING.x, km), cy = lerp(PC.y, RING.y, km), sc = lerp(1, RING.r / RR, km), rot = sway + km * 0.6;
+  const pts = starPts(cx, cy, R * sc, rot), starA = 1 - prog(t, B.morph[0] + 0.2, B.morph[1] - 0.2);
+  // glow behind
+  const lit = fadeUp(t, B.light, 0.5), flick = 0.92 + 0.08 * Math.sin(t * 9.0) * Math.sin(t * 3.1);
+  if (lit > 0 && starA > 0) { const g = c.createRadialGradient(cx, cy, 0, cx, cy, 520 * sc); g.addColorStop(0, `rgba(255,226,160,${0.55 * lit * flick * starA})`); g.addColorStop(1, 'rgba(255,226,160,0)'); c.fillStyle = g; c.fillRect(cx - 600, cy - 600, 1200, 1200); }
+  // tails
+  const kt = outCubic(prog(t, ...B.tails));
+  if (kt > 0 && starA > 0) [pts[5], pts[7]].forEach(([x, y], j) => { c.save(); c.globalAlpha = starA; c.strokeStyle = C.goldHi; c.lineWidth = 3; c.beginPath(); const L = 360 * sc * kt;
+    for (let s = 0; s <= 30; s++) { const u = s / 30, xx = x + (j ? 1 : -1) * 30 * sc * u + Math.sin(t * 2.2 + u * 5 + j) * 18 * sc * u, yy = y + u * L; s ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke();
+    for (let s = 1; s <= 4; s++) { const u = s / 4.4 * kt, xx = x + (j ? 1 : -1) * 30 * sc * u + Math.sin(t * 2.2 + u * 5 + j) * 18 * sc * u, yy = y + u * 360 * sc; c.fillStyle = s % 2 ? '#d8c3ee' : C.goldHi; star(c, xx, yy, 16 * sc, c.fillStyle, 0.4, 4); }
+    c.restore(); });
+  // capiz panels
+  if (starA > 0) for (let i = 0; i < 10; i++) { const a = fadeUp(t, B.fill + i * 0.07, 0.5); if (a <= 0) continue; const p = pts[i], q = pts[(i + 1) % 10];
+    c.save(); c.globalAlpha = a * starA * (0.55 + 0.35 * lit); c.fillStyle = i % 2 ? '#c9a9e6' : '#efdcff'; c.beginPath(); c.moveTo(cx, cy); c.lineTo(...p); c.lineTo(...q); c.closePath(); c.fill();
+    c.globalAlpha = a * starA * 0.5; c.strokeStyle = C.goldHi; c.lineWidth = 1.5; c.stroke(); c.restore(); }
+  // outline + ring
+  c.save(); c.strokeStyle = C.goldHi; c.lineWidth = 5; c.lineJoin = 'round'; shadow(c, 'rgba(243,213,143,0.7)', 20, 0);
+  if (starA > 0) { c.globalAlpha = starA; const sp = new Path2D(); pts.forEach(([x, y], i) => i ? sp.lineTo(x, y) : sp.moveTo(x, y)); sp.closePath(); strokeProgress(c, sp, 4200 * sc, inOutCubic(prog(t, ...B.draw))); }
+  c.globalAlpha = 1; const rp = new Path2D(); rp.arc(cx, cy, RR * sc, -Math.PI / 2 + rot, -Math.PI / 2 + rot + TAU); strokeProgress(c, rp, TAU * RR * sc, inOutCubic(prog(t, ...B.ring)));
+  c.restore();
+  // centre bulb
+  if (lit > 0 && starA > 0) { c.save(); c.globalAlpha = starA; const g = c.createRadialGradient(cx, cy, 0, cx, cy, 70 * sc); g.addColorStop(0, `rgba(255,250,235,${lit * flick})`); g.addColorStop(1, 'rgba(255,240,200,0)'); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, 70 * sc, 0, TAU); c.fill(); c.restore(); }
+  // text
+  tracked(c, 'DECEMBER 2026', W / 2, 250, 24, C.gold, fadeUp(t, B.h - 0.2) * (1 - prog(t, B.exit, B.exit + 0.4)), 0.3);
+  words(c, ['Maligayang', 'Pasko.'], t, B.h, { y: 380, size: 104, grad: GOLD_GRAD, exit: B.exit, stagger: 0.1 });
+  if (t > B.end - 0.3) { if (km >= 1) { c.save(); c.strokeStyle = C.goldHi; c.lineWidth = 5; c.globalAlpha = 1 - prog(t, B.end + 0.2, B.end + 0.9); c.beginPath(); c.arc(RING.x, RING.y, RING.r, 0, TAU); c.stroke(); c.restore(); }
+    endCard(c, t, B.end, ['Salamat, Kabogeras.'], ['FROM OUR FAMILY TO YOURS', 'Kabogera Beauty 美 · Glow beyond perfect']); }
+}
+boot(render, B.END, {}, [{ name: 'draw', t: B.draw[0] }, ...Array.from({ length: 10 }, (_, i) => ({ name: 'panel' + i, t: B.fill + i * 0.07 + 0.1 })), { name: 'light', t: B.light + 0.15 }, { name: 'title', t: B.h }, { name: 'morph', t: B.morph[0] }, { name: 'logo', t: B.end + 0.6 }]);
+</script></body></html>

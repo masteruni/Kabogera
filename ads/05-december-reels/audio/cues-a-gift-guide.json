@@ -1,0 +1,6 @@
+[{"event":"card","file":"whoosh-soft","db":-20,"align":"peak","lp":6000},
+ {"event":"grow","file":"whoosh-soft","db":-16,"align":"peak","lp":7000,"pitch":0.92},
+ {"event":"p0","file":"glass-tap","db":-20,"pitch":1.0},{"event":"p1","file":"glass-tap","db":-20,"pitch":1.12},
+ {"event":"p2","file":"glass-tap","db":-20,"pitch":1.26},{"event":"p3","file":"glass-tap","db":-20,"pitch":1.4},
+ {"event":"move0","file":"whoosh-soft","db":-25,"align":"peak","lp":5000},{"event":"move1","file":"whoosh-soft","db":-25,"align":"peak","lp":5000,"pitch":1.05},{"event":"move2","file":"whoosh-soft","db":-25,"align":"peak","lp":5000,"pitch":1.1},
+ {"event":"out","file":"whoosh-soft","db":-17,"align":"start","lp":7000},{"event":"logo","file":"shimmer-long","db":-17,"align":"peak"}]

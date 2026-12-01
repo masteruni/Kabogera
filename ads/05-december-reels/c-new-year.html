@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kabogera reel</title><style>
+@font-face { font-family: Serif; src: url("../../brand/fonts/PlayfairDisplay-latin.woff2"); font-weight: 400 900; }
+@font-face { font-family: Sans; src: url("../../brand/fonts/DMSans-latin.woff2"); font-weight: 100 1000; }
+html,body{margin:0;background:#000;height:100%} body{display:flex;align-items:center;justify-content:center} canvas{height:min(100vh,calc(100vw*16/9));aspect-ratio:9/16;display:block}
+</style></head><body><canvas id="c"></canvas><script src="lib.js"></script><script>
+// Reel C · New Year. 3-2-1 countdown, 2027 with fireworks, the five ritual steps, end card.
+const B = { n: [0.3, 1.25, 2.2], nd: 0.95, y: 3.15, bursts: [3.25, 3.55, 3.9, 4.3, 4.8], yexit: 5.5, h: 5.8, steps: 6.5, stepGap: 0.2, sexit: 9.0, end: 9.3, END: 13.0 };
+const STEPS = ['Cleanse', 'Exfoliate', 'Treat', 'Protect', 'Renew'];
+const BP = [[260, 380, 220], [820, 340, 240], [540, 1500, 240], [220, 1300, 200], [850, 1350, 260]];
+function render(c, t) {
+  plumField(c, t, W / 2, 900);
+  // countdown ring ticks continuously through 3-2-1
+  const kr = prog(t, B.n[0], B.n[2] + B.nd); if (kr > 0 && t < B.y + 0.4) { c.save(); c.globalAlpha = 1 - prog(t, B.y - 0.1, B.y + 0.3); c.strokeStyle = 'rgba(243,213,143,0.25)'; c.lineWidth = 4; c.beginPath(); c.arc(W / 2, 900, 360, 0, TAU); c.stroke();
+    c.strokeStyle = C.goldHi; c.lineWidth = 6; c.beginPath(); c.arc(W / 2, 900, 360, -Math.PI / 2, -Math.PI / 2 + TAU * kr); c.stroke(); c.restore(); }
+  B.n.forEach((t0, i) => { const a = outCubic(prog(t, t0, t0 + 0.3)) * (1 - inOutSine(prog(t, t0 + B.nd - 0.25, t0 + B.nd))); if (a <= 0) return;
+    const s = lerp(1.12, 1, outCubic(prog(t, t0, t0 + 0.5))); c.save(); c.globalAlpha = a; c.filter = a < 0.99 ? `blur(${((1 - a) * 18 * SCALE).toFixed(1)}px)` : 'none';
+    c.translate(W / 2, 900); c.scale(s, s); c.font = '600 500px Serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    const g = c.createLinearGradient(0, -230, 0, 200); GOLD_GRAD.forEach(([p, col]) => g.addColorStop(p, col)); c.fillStyle = g; c.fillText(String(3 - i), 0, 30); c.restore(); });
+  // fireworks + 2027
+  B.bursts.forEach((b, i) => burst(c, BP[i][0], BP[i][1], prog(t, b, b + 1.4), BP[i][2], ['#f3d58f', '#d8c3ee', '#ffffff', '#c9a45c'], 20, i * 1.3));
+  tracked(c, 'HAPPY NEW YEAR', W / 2, 700, 28, C.goldHi, fadeUp(t, B.y + 0.2) * (1 - prog(t, B.yexit, B.yexit + 0.4)), 0.32);
+  words(c, ['2027'], t, B.y, { y: 1010, size: 300, grad: GOLD_GRAD, exit: B.yexit, dur: 0.7 });
+  // ritual
+  words(c, ['Same ritual,', 'new year.'], t, B.h, { y: 520, size: 96, grad: GOLD_GRAD, exit: B.sexit });
+  STEPS.forEach((s, i) => { const t0 = B.steps + i * B.stepGap, a = fadeUp(t, t0, 0.5) * (1 - inOutSine(prog(t, B.sexit + i * 0.03, B.sexit + 0.4 + i * 0.03))); if (a <= 0) return;
+    const y = 820 + i * 150 + (1 - a) * 30; c.save(); c.globalAlpha = a; rr(c, 240, y, 600, 112, 56); c.fillStyle = 'rgba(255,255,255,0.07)'; c.fill(); c.strokeStyle = 'rgba(243,213,143,0.45)'; c.lineWidth = 2; c.stroke();
+    star(c, 320, y + 56, 20, C.goldHi); c.font = '500 22px Sans'; c.letterSpacing = '5px'; c.fillStyle = C.gold; c.fillText(`0${i + 1}`, 370, y + 64); c.letterSpacing = '0px';
+    c.font = '600 46px Serif'; c.fillStyle = '#fff3dc'; c.fillText(s, 450, y + 72); c.restore(); });
+  if (t > B.end - 0.2) endCard(c, t, B.end, ['See you in 2027,', 'Kabogeras.'], ['GLOW BEYOND PERFECT', 'Message us to order']);
+}
+boot(render, B.END, {}, [...B.n.map((t0, i) => ({ name: 'n' + i, t: t0 })), { name: 'year', t: B.y }, ...B.bursts.map((b, i) => ({ name: 'burst' + i, t: b + 0.1 })), { name: 'h', t: B.h }, ...STEPS.map((s, i) => ({ name: 'step' + i, t: B.steps + i * B.stepGap + 0.1 })), { name: 'logo', t: B.end + 0.6 }]);
+</script></body></html>

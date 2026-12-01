@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kabogera reel</title><style>
+@font-face { font-family: Serif; src: url("../../brand/fonts/PlayfairDisplay-latin.woff2"); font-weight: 400 900; }
+@font-face { font-family: Sans; src: url("../../brand/fonts/DMSans-latin.woff2"); font-weight: 100 1000; }
+html,body{margin:0;background:#000;height:100%} body{display:flex;align-items:center;justify-content:center} canvas{height:min(100vh,calc(100vw*16/9));aspect-ratio:9/16;display:block}
+</style></head><body><canvas id="c"></canvas><script src="lib.js"></script><script>
+// Reel A · Gift guide. Camera travels across the gift-tag photo, one product per beat.
+const B = { h: 0.3, card: [0.6, 1.8], grow: [2.3, 3.2], holds: [[3.2, 4.7], [5.5, 7.0], [7.8, 9.3], [10.1, 11.6]], out: [11.9, 12.9], end: 12.9, END: 16.0 };
+const PH = 2048, CARD0 = { cx: W / 2, cy: 1130, s: 880 };
+// product centres in photo px, order: soap -> serum -> cream -> UV gel
+const P = [{ x: 660, y: 445, l: ['FOR THE FRESH-START FRIEND', 'Perfect Bar Soap'] }, { x: 1150, y: 770, l: ['FOR THE GLOW-GETTER', 'Ultimate Serum'] },
+           { x: 690, y: 1330, l: ['FOR THE ONE WHO NEEDS REST', 'Night Cream'] }, { x: 1600, y: 720, l: ['FOR THE ALWAYS-OUTDOORS TITA', 'UV Gel SPF 50'] }];
+const ZS = 1.3, LOGO_S = 540, RING = { x: W / 2, y: 760 + LOGO_RING.dy * LOGO_S / 512, r: LOGO_RING.r * LOGO_S / 512 };
+function cam(t) { // returns photo-space centre, scale (screen px per photo px), screen centre
+  if (t < B.grow[0]) return { x: PH / 2, y: PH / 2, s: CARD0.s / PH * (1 + 0.02 * t), sy: CARD0.cy };
+  const H_ = B.holds; let a, b, k;
+  if (t < H_[0][0]) { a = { x: PH / 2, y: PH / 2, s: CARD0.s / PH * 1.05, sy: CARD0.cy }; b = { ...P[0], s: ZS, sy: 900 }; k = inOutCubic(prog(t, B.grow[0], H_[0][0])); }
+  else { let i = H_.findIndex(h => t < h[1]); if (i < 0) i = 3;
+    if (t >= H_[i][0]) { const d = (t - H_[i][0]) * 0.018; return { x: P[i].x, y: P[i].y, s: ZS * (1 + d), sy: 900 }; }
+    a = { ...P[i - 1], s: ZS * (1 + (H_[i - 1][1] - H_[i - 1][0]) * 0.018), sy: 900 }; b = { ...P[i], s: ZS, sy: 900 }; k = inOutCubic(prog(t, H_[i - 1][1], H_[i][0])); }
+  return { x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), s: lerp(a.s, b.s, k), sy: lerp(a.sy, b.sy, k) };
+}
+function render(c, t) {
+  // background: cream before/while the card grows, plum for the end
+  const kOut = inOutCubic(prog(t, ...B.out));
+  if (t < B.out[0]) creamField(c, t); else plumField(c, t, W / 2, 760);
+  // card rect: intro card -> full bleed -> logo ring
+  const kg = inOutCubic(prog(t, ...B.grow)), half = CARD0.s / 2;
+  let x0 = lerp(CARD0.cx - half, -2, kg), y0 = lerp(CARD0.cy - half, -2, kg), x1 = lerp(CARD0.cx + half, W + 2, kg), y1 = lerp(CARD0.cy + half, H + 2, kg), r = lerp(36, 0, kg);
+  const rise = outCubic(prog(t, ...B.card)); y0 += (1 - rise) * 260; y1 += (1 - rise) * 260;
+  if (kOut > 0) { x0 = lerp(x0, RING.x - RING.r, kOut); x1 = lerp(x1, RING.x + RING.r, kOut); y0 = lerp(y0, RING.y - RING.r, kOut); y1 = lerp(y1, RING.y + RING.r, kOut); r = lerp(0, RING.r, kOut); }
+  const cardA = rise * (1 - prog(t, B.out[1] - 0.25, B.out[1] + 0.35));
+  if (cardA > 0) {
+    const k = cam(t); c.save(); c.globalAlpha = cardA; if (kg < 1 || kOut > 0) { shadow(c, 'rgba(40,17,57,0.35)', 50, 26); rr(c, x0, y0, x1 - x0, y1 - y0, r); c.fillStyle = '#fff'; c.fill(); noShadow(c); }
+    rr(c, x0, y0, x1 - x0, y1 - y0, r); c.clip();
+    const sy = k.sy + (1 - rise) * 260; let ox = W / 2 - k.x * k.s, oy = sy - k.y * k.s; const D = PH * k.s;
+    if (D >= H) { const cl = kg * (1 - kOut); ox = lerp(ox, Math.min(0, Math.max(W - D, ox)), cl); oy = lerp(oy, Math.min(0, Math.max(H - D, oy)), cl); }   // keep the photo covering the frame once full bleed
+    c.drawImage(IM.ph, ox, oy, D, D); c.restore();
+    if (kOut > 0) { c.save(); c.globalAlpha = kOut * cardA; c.strokeStyle = C.goldHi; c.lineWidth = 4; c.beginPath(); c.arc(RING.x, RING.y, RING.r, 0, TAU); c.stroke(); c.restore(); }
+  }
+  // intro headline
+  const ex = B.grow[0] - 0.1;
+  tracked(c, 'KABOGERA GIFT GUIDE', W / 2, 250, 24, C.gold, fadeUp(t, B.h) * (1 - prog(t, ex, ex + 0.4)), 0.3);
+  words(c, ['Something for everyone', 'on your list.'], t, B.h + 0.15, { y: 380, size: 76, grad: inkGrad(C.violet), exit: ex });
+  // product labels
+  B.holds.forEach((h, i) => { const a = fadeUp(t, h[0] - 0.15, 0.45) * (1 - inOutSine(prog(t, h[1] - 0.05, h[1] + 0.35))); if (a <= 0) return;
+    const y = 1560 + (1 - a) * 40; c.save(); c.globalAlpha = a; shadow(c, 'rgba(0,0,0,0.35)', 40, 18); rr(c, 150, y, 780, 190, 30); c.fillStyle = C.plum; c.fill(); noShadow(c);
+    c.strokeStyle = 'rgba(243,213,143,0.6)'; c.lineWidth = 2; rr(c, 151, y + 1, 778, 188, 29); c.stroke(); c.restore();
+    tracked(c, P[i].l[0], W / 2, y + 70, 22, C.goldHi, a, 0.22, 600);
+    c.save(); c.globalAlpha = a; c.font = '600 54px Serif'; c.textAlign = 'center'; c.fillStyle = '#fff3dc'; c.fillText(P[i].l[1], W / 2, y + 140); c.restore();
+    tracked(c, `0${i + 1} / 04`, W / 2, y - 26, 20, '#fff', a * 0.9, 0.3); });
+  // end card
+  if (t > B.out[1] - 0.3) endCard(c, t, B.end - 0.2, ['Message us to order.'], ['GIFT GUIDE · DECEMBER', 'GCash · GoTyme · Maya · No COD']);
+}
+boot(render, B.END, { ph: '../04-december/images-natural/gift-tags.png' },
+  [{ name: 'card', t: B.card[0] }, { name: 'grow', t: B.grow[0] }, ...B.holds.map((h, i) => ({ name: 'p' + i, t: h[0] - 0.1 })), ...B.holds.slice(1).map((h, i) => ({ name: 'move' + i, t: B.holds[i][1] + 0.2 })), { name: 'out', t: B.out[0] }, { name: 'logo', t: B.end + 0.5 }]);
+</script></body></html>
