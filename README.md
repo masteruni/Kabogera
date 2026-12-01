@@ -30,7 +30,7 @@ Illuminating UV Gel SPF 50, Renew & Resurfacing Night Cream).
 | 05 | December motion Reels: gift guide, parol / Salamat, New Year countdown | 3 × 9:16 Reels (13–16s) with music + SFX | v1, waiting for notes |
 | 06 | December graphic-design posts: flat vector versions of the six December posts | 6 feed posts (1080×1350) | v1, waiting for notes |
 | 07 | Key-visual product posters (December concepts): serum gift bow, UV Gel Santa hat, soap rope, night cream moon, essence tree | 5 feed posters (1080×1350) | v1, waiting for notes |
-| 08 | Key visuals set 2 (evergreen): serum splash, UV Gel beach, soap stones | 3 feed posters (1080×1350) | v1; 3 more concepts waiting on image credits |
+| 08 | Key visuals set 2: serum splash, UV Gel beach, soap stones (evergreen + holiday versions) | 6 feed posters (1080×1350) | v1; 3 more concepts waiting on image credits |
 
 ## Ad 01 · Partners abroad
 - `storyboard.html/.png` — approved storyboard. `ad.html` — the animation (all beat times in the `B` block at the top).
