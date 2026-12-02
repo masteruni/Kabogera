@@ -15,3 +15,7 @@ OpenArt charge for this batch: 220 credits (3,221 → 3,001). Regenerate layouts
 
 ## Simple versions (`simple/`)
 Same scenes with only the logo, one short headline and "Message us to order". Regenerate: `python3 build_simple.py && node simple/render.cjs`.
+
+## Instagram-native versions (`ig/`)
+IG-style white text boxes, handwriting, poll / countdown / link / location / mention looks. Best practice: post the plain photo and add the real Instagram stickers in the app; these show where they go.
+Regenerate: `python3 build_ig.py && node ig/render.cjs`.
