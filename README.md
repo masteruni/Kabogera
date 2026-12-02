@@ -39,6 +39,7 @@ Illuminating UV Gel SPF 50, Renew & Resurfacing Night Cream).
 | 14 | Classic Christmas set (from references): sleigh Merry Christmas, Ho Ho Glow Santa, Cozy Nights, flat-lay tree | 4 feed posts (1080×1350) | v1, waiting for notes |
 | 15 | Christmas original concepts: Maligayang Pasko parol, Noche Buena, ornament jewel box, unwrap your glow | 4 feed posts (1080×1350) | v1, waiting for notes |
 | 16 | Christmas Stories: Merry Christmas, Ho Ho Glow, This or that, Cozy Nights, Noche Buena, Best gift inside, How to order | 7 Stories (1080×1920) | v1, waiting for notes |
+| 17 | Christmas Stories set 2 (new scenes): Ilang tulog, Christmas morning, gingerbread, snow globe SPF, mistletoe, Simbang Gabi, See you in 2027 | 7 Stories (1080×1920) | v1, waiting for notes |
 
 ## Ad 01 · Partners abroad
 - `storyboard.html/.png` — approved storyboard. `ad.html` — the animation (all beat times in the `B` block at the top).
