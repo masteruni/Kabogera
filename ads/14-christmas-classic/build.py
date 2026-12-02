@@ -30,11 +30,11 @@ page('01-merry-christmas-sleigh.html', 'sleigh-clean', f'''
 <div class="ab" style="left:0;right:0;bottom:44px;text-align:center;font:800 40px Mont;color:#fff;text-shadow:0 3px 12px rgba(0,0,0,.45)"><span style="color:#f6dfa6">Gift the glow</span> · Message us to order</div>''')
 
 # 02 · Santa (purple) — "Ho.. Ho.. Glow!"
-page('02-ho-ho-glow.html', 'santa-sled', f'''
+page('02-ho-ho-glow.html', 'santa-sled-filled', f'''
 {brand(46)}
 <div class="ab" style="left:70px;top:170px;font:400 168px/.92 Retro;color:#fbf1df;text-shadow:0 6px 20px rgba(0,0,0,.3)">Ho..<br><span style="margin-left:70px">Ho..</span><br>Glow!</div>
 <svg class="ab" style="left:80px;top:690px" width="560" height="40"><path d="M5 30 Q 280 0 555 12" stroke="#e9c27a" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
-<div class="ab" style="left:84px;top:745px;font:600 28px Mont;color:#fbf1df">✦ <span style="font-weight:800;color:#f3d58f">Perfect Skin Essentials Set</span> ✦</div>
+<div class="ab" style="left:84px;top:745px;font:600 28px Mont;color:#fbf1df">✦ <span style="font-weight:800;color:#f3d58f">The Perfect Series, gift-boxed</span> ✦</div>
 <div class="ab" style="left:84px;top:792px;font:600 23px Mont;color:#e6d6f2">Santa's favorite delivery this Pasko</div>
 <div class="ab" style="left:0;right:0;bottom:44px;text-align:center;font:800 34px Mont;color:#fbf1df">Message us to order · GCash · GoTyme · Maya</div>''')
 
@@ -46,7 +46,7 @@ page('03-cozy-nights.html', 'hat-scarf', f'''
 <div class="ab" style="left:0;right:0;bottom:44px;text-align:center;font:600 30px Mont;color:#3a1656;background:rgba(255,255,255,.78);padding:18px 0">Renew &amp; Resurfacing Night Cream · cares for skin overnight</div>''')
 
 # 04 · Flat-lay tree (red) — "Merry Christmas! Gift your skin some extra glow."
-page('04-merry-christmas-tree.html', 'flatlay-tree', f'''
+page('04-merry-christmas-tree.html', 'flatlay-tree-5', f'''
 {brand(40)}
 <div class="ab gold" style="left:0;right:0;top:124px;text-align:center;font:italic 700 90px/1 Didone;letter-spacing:-.01em">MERRY CHRISTMAS!</div>
 <div class="ab" style="left:0;right:0;top:232px;text-align:center;font:600 32px Mont;color:#fff">This Christmas, wrap your skin in a little extra glow.</div>
