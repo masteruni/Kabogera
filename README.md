@@ -41,6 +41,7 @@ Illuminating UV Gel SPF 50, Renew & Resurfacing Night Cream).
 | 16 | Christmas Stories: Merry Christmas, Ho Ho Glow, This or that, Cozy Nights, Noche Buena, Best gift inside, How to order | 7 Stories (1080×1920) | v1, waiting for notes |
 | 17 | Christmas Stories set 2 (new scenes): Ilang tulog, Christmas morning, gingerbread, snow globe SPF, mistletoe, Simbang Gabi, See you in 2027 | 7 Stories (1080×1920) | v1, waiting for notes |
 | 18 | "MORE ___" Christmas Stories: glow, cheer, together, sparkle, fresh, SPF, smooth | 7 Stories (1080×1920) | v1, waiting for notes |
+| 19 | Campaign Stories set 2: unboxing, tucked in, disco, snow day, made with love, party proof, Paskong glowing | 7 Stories (1080×1920) | v1, waiting for notes |
 
 ## Ad 01 · Partners abroad
 - `storyboard.html/.png` — approved storyboard. `ad.html` — the animation (all beat times in the `B` block at the top).
