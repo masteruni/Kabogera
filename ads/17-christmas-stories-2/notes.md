@@ -12,3 +12,6 @@ OpenArt charge for this batch: 220 credits (3,221 → 3,001). Regenerate layouts
 | 05 | Meet me under the mistletoe | Perfect Bar Soap | Any day |
 | 06 | Simbang Gabi, simbang glow | Serum + Essence | Dec 16–24 |
 | 07 | See you in 2027 (fireworks) | Night Cream | Dec 31 |
+
+## Simple versions (`simple/`)
+Same scenes with only the logo, one short headline and "Message us to order". Regenerate: `python3 build_simple.py && node simple/render.cjs`.
