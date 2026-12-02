@@ -33,6 +33,7 @@ Illuminating UV Gel SPF 50, Renew & Resurfacing Night Cream).
 | 08 | Key visuals set 2: serum splash, UV Gel beach, soap stones (evergreen + holiday versions) | 6 feed posters (1080×1350) | v1; 3 more concepts waiting on image credits |
 | 09 | Holiday concepts with real product cut-outs: snow globe, Perfect Tree, advent countdown | 3 feed posters (1080×1350) | v1, waiting for notes |
 | 10 | Holiday key visuals, reference style (photoreal): serum ornament, UV Gel candy cane, soap on ice, night cream stocking, essence sleigh, gift set on baubles | 6 feed posters (1080×1350) | v1, waiting for notes |
+| 11 | Holiday "designer" set: KAVOGUE cover, Swiss SPF grid, paper collage, riso Silent Night, Merry & Bright, sticker sheet | 6 feed posters (1080×1350) | v1, waiting for notes |
 
 ## Ad 01 · Partners abroad
 - `storyboard.html/.png` — approved storyboard. `ad.html` — the animation (all beat times in the `B` block at the top).
