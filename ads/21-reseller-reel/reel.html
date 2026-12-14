@@ -62,12 +62,35 @@ function sEarn(c, t) { const t0 = 7.6; bg(c, 'coins', t, t0, 1.0, 1.08, 6.3);
   pop(c, 'commission on qualifying purchases', 84, 850, t, 10.3, { italic: true, col: GOLD, size: 60, dur: 0.4 });
   chip(c, 'WITH YOUR OWN PERSONAL CODE', W / 2, 1480, t, 12.4, GOLD, PUR, 32);
   [[200, 820], [880, 900], [760, 760]].forEach(([x, y], i) => sparkle(c, x, y, t, 9.45 + i * 0.12, 36)); }
-function sNoStock(c, t) { const t0 = 13.9; bg(c, 'nostock', t, t0, 1.08, 1.0, 3.4);
-  const L = [['NO STOCK.', 14.25], ['NO PACKING.', 15.15], ['NO SHIPPING.', 16.25]];
-  L.forEach(([s, a], i) => { pop(c, s, 76, 360 + i * 150, t, a, { col: PUR, size: 150, dur: 0.22 });
-    // gold strike line draws after each stamp
-    const k = outCubic(prog(t, a + 0.25, a + 0.55)); if (k > 0) { c.save(); c.font = '400 150px Anton'; const w = c.measureText(s).width; c.strokeStyle = GOLD; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(80, 360 + i * 150 + 16); c.lineTo(80 + (w - 10) * k, 360 + i * 150 + 16); c.stroke(); c.restore(); } });
-  small(c, 'KABOGERA AFFILIATE PROGRAM', 80, 300 - 80, t, 14.0, { col: PUR, size: 26 }); }
+function icon(c, kind, x, y, col) { c.save(); c.translate(x, y); c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 8; c.lineJoin = 'round'; c.lineCap = 'round';
+  if (kind === 'box') { c.beginPath(); c.moveTo(-48, -10); c.lineTo(48, -10); c.lineTo(48, 48); c.lineTo(-48, 48); c.closePath(); c.stroke();
+    c.beginPath(); c.moveTo(-48, -10); c.lineTo(-64, -40); c.lineTo(-14, -40); c.lineTo(0, -10); c.lineTo(14, -40); c.lineTo(64, -40); c.lineTo(48, -10); c.stroke(); c.beginPath(); c.moveTo(-18, 10); c.lineTo(18, 10); c.stroke(); }
+  if (kind === 'tape') { c.beginPath(); c.arc(-8, 0, 46, 0, TAU); c.stroke(); c.beginPath(); c.arc(-8, 0, 18, 0, TAU); c.stroke(); c.beginPath(); c.moveTo(-8, 46); c.lineTo(62, 46); c.lineTo(62, 26); c.stroke(); }
+  if (kind === 'truck') { c.beginPath(); c.rect(-62, -34, 72, 58); c.stroke(); c.beginPath(); c.moveTo(10, -14); c.lineTo(42, -14); c.lineTo(60, 8); c.lineTo(60, 24); c.lineTo(10, 24); c.stroke();
+    [[-38, 36], [38, 36]].forEach(([u, v]) => { c.beginPath(); c.arc(u, v, 14, 0, TAU); c.fillStyle = WHITE; c.fill(); c.stroke(); }); }
+  c.restore(); }
+const CARDS = [['box', 'STOCK', 'no inventory to buy', 14.25], ['tape', 'PACKING', 'no boxes, no tape', 15.15], ['truck', 'SHIPPING', 'no couriers to book', 16.25]];
+function sNoStock(c, t) { const t0 = 13.9; flat(c, LIL);
+  // drifting sparkle pattern
+  c.save(); c.globalAlpha = 0.18; for (let r = 0; r < 12; r++) for (let q = 0; q < 7; q++) { const x = ((q * 180 + r * 90 + (t - t0) * 40) % 1260) - 90, y = r * 180 + 40; star(c, x, y, 14, WHITE, 0.25); } c.restore();
+  small(c, 'KABOGERA AFFILIATE PROGRAM', W / 2, 330, t, t0 + 0.05, { align: 'center', col: PUR, size: 26 });
+  pop(c, 'SKIP THE', W / 2, 460, t, t0 + 0.05, { align: 'center', col: PUR, size: 120 });
+  pop(c, 'hard part.', W / 2, 560, t, t0 + 0.3, { align: 'center', italic: true, col: PUR, size: 110 });
+  CARDS.forEach(([ic, label, sub, a], i) => {
+    const cy = 770 + i * 260, kin = outCubic(prog(t, a - 0.45, a - 0.1)); if (kin <= 0) return;
+    const hit = prog(t, a, a + 0.14), shake = t > a ? Math.sin((t - a) * 60) * 14 * Math.exp(-(t - a) * 9) : 0, done = t > a + 0.05;
+    c.save(); c.translate(W / 2 + (1 - kin) * 900 + shake, cy); c.rotate((1 - kin) * 0.12 + shake * 0.002);
+    shadow(c, 'rgba(74,35,112,.25)', 40, 18); rr(c, -410, -110, 820, 220, 40); c.fillStyle = WHITE; c.fill(); noShadow(c);
+    c.globalAlpha = done ? 0.4 : 1; c.beginPath(); c.arc(-290, 0, 84, 0, TAU); c.fillStyle = LIL; c.fill(); icon(c, ic, -290, 0, PUR);
+    c.font = '400 88px Anton'; c.fillStyle = PUR; c.textBaseline = 'alphabetic'; c.fillText(label, -176, 20); c.font = '600 26px Mont'; c.fillText(sub, -172, 66); c.globalAlpha = 1;
+    if (hit > 0) { // gold rubber stamp
+      const s = lerp(2.4, 0.8, outCubic(hit)); c.save(); c.translate(292, -4); c.rotate(-0.22); c.scale(s, s); c.globalAlpha = clamp01(hit * 3);
+      rr(c, -112, -66, 224, 132, 22); c.lineWidth = 12; c.strokeStyle = '#d4a640'; c.stroke(); rr(c, -96, -50, 192, 100, 14); c.lineWidth = 4; c.stroke();
+      c.font = '400 92px Anton'; c.fillStyle = '#d4a640'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('NO', 0, 6); c.restore();
+      // ink burst
+      const kb = prog(t, a + 0.05, a + 0.45); if (kb > 0 && kb < 1) for (let n = 0; n < 8; n++) { const an = n / 8 * TAU, r0 = 150 + kb * 60; c.save(); c.globalAlpha = 1 - kb; c.strokeStyle = GOLD; c.lineWidth = 6; c.beginPath(); c.moveTo(292 + Math.cos(an) * r0 * .7, -4 + Math.sin(an) * r0 * .6); c.lineTo(292 + Math.cos(an) * (r0 + 30) * .7, -4 + Math.sin(an) * (r0 + 30) * .6); c.stroke(); c.restore(); } }
+    c.restore(); });
+  chip(c, 'JUST SHARE YOUR CODE ✦', W / 2, 1540, t, 16.75, PUR, WHITE, 34); }
 function sBoss(c, t) { const t0 = 17.25; bg(c, 'boss', t, t0, 1.12, 1.0, 3.5);
   small(c, 'OR BECOME A RESELLER', W / 2, 300, t, 17.4, { align: 'center', col: GOLD, size: 30 });
   pop(c, 'BE YOUR OWN', W / 2, 470, t, 18.65, { align: 'center', size: 160 });
@@ -102,7 +125,7 @@ function render(c, t) { let i = 0; while (i + 1 < S.length && t >= S[i + 1].t) i
   else S[i].f(c, t);
   // gentle fade to black at the very end
   const fo = prog(t, END - 0.5, END); if (fo > 0) { c.fillStyle = `rgba(0,0,0,${fo})`; c.fillRect(0, 0, W, H); } }
-const ASSETS = { megaphone: 'bg/megaphone.jpg', coins: 'bg/coins.jpg', nostock: 'bg/nostock.jpg', boss: 'bg/boss.jpg', shop: 'bg/shop.jpg' };
+const ASSETS = { megaphone: 'bg/megaphone.jpg', coins: 'bg/coins.jpg', boss: 'bg/boss.jpg', shop: 'bg/shop.jpg' };
 ['soap', 'essence', 'serum', 'uv', 'cream'].forEach(p => ASSETS['c_' + p] = '../09-holiday-concepts/cutouts/' + p + '.png');
 PEOPLE.filter(Boolean).forEach(p => ASSETS['p_' + p] = A + 'distributor-' + p + '.jpeg');
 const EV = [...S.slice(1).map((s, i) => ({ name: 'wipe' + (i + 1), t: s.t })),

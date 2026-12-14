@@ -1,28 +1,227 @@
-[{"event":"hiring","file":"Synth Soft Hit","db":-14},
- {"event":"getters","file":"Synth Pop","db":-18,"pitch":1.1},
- {"event":"wipe1","file":"Synth Whoosh 1","db":-18,"align":"peak"},
- {"event":"resellers","file":"stamp-thud","db":-15},
- {"event":"affiliates","file":"Synth Pop","db":-18},
- {"event":"wipe2","file":"Synth Whoosh 2","db":-18,"align":"peak"},
- {"event":"phil","file":"Synth Pop","db":-19,"pitch":1.15},
- {"event":"abroad","file":"stamp-thud","db":-16},
- {"event":"wipe3","file":"Synth Whoosh 3","db":-18,"align":"peak"},
- {"event":"ten","file":"coin-chime","db":-16},
- {"event":"code","file":"Synth Pop","db":-19},
- {"event":"wipe4","file":"Synth Whoosh 1","db":-18,"align":"peak","pitch":1.1},
- {"event":"stock","file":"stamp-thud","db":-14},
- {"event":"packing","file":"stamp-thud","db":-14,"pitch":1.08},
- {"event":"shipping","file":"stamp-thud","db":-14,"pitch":1.16},
- {"event":"wipe5","file":"Synth Whoosh 2","db":-18,"align":"peak","pitch":0.95},
- {"event":"beown","file":"Synth Soft Hit","db":-16},
- {"event":"boss","file":"coin-chime","db":-20,"pitch":1.2},
- {"event":"wipe6","file":"Synth Whoosh 3","db":-18,"align":"peak"},
- {"event":"jointhe","file":"Synth Pop","db":-19},
- {"event":"you","file":"Synth Pop","db":-17,"pitch":1.25},
- {"event":"wipe7","file":"Synth Whoosh 1","db":-17,"align":"peak"},
- {"event":"logo","file":"coin-chime","db":-20,"pitch":0.8},
- {"event":"apply","file":"Synth Soft Hit","db":-17},
- {"event":"type","file":"type-click","db":-22},{"event":"type","offset":0.12,"file":"type-click","db":-22},{"event":"type","offset":0.25,"file":"type-click","db":-22},
- {"event":"type","offset":0.4,"file":"type-click","db":-22},{"event":"type","offset":0.55,"file":"type-click","db":-22},{"event":"type","offset":0.7,"file":"type-click","db":-22},
- {"event":"type","offset":0.85,"file":"type-click","db":-22},{"event":"type","offset":1.0,"file":"type-click","db":-22},{"event":"type","offset":1.15,"file":"type-click","db":-22},
- {"event":"type","offset":1.3,"file":"type-click","db":-22}]
+[
+{
+"event": "hiring",
+"file": "Synth Soft Hit",
+"db": -14
+},
+{
+"event": "getters",
+"file": "Synth Pop",
+"db": -18,
+"pitch": 1.1
+},
+{
+"event": "wipe1",
+"file": "Synth Whoosh 1",
+"db": -18,
+"align": "peak"
+},
+{
+"event": "resellers",
+"file": "stamp-thud",
+"db": -15
+},
+{
+"event": "affiliates",
+"file": "Synth Pop",
+"db": -18
+},
+{
+"event": "wipe2",
+"file": "Synth Whoosh 2",
+"db": -18,
+"align": "peak"
+},
+{
+"event": "phil",
+"file": "Synth Pop",
+"db": -19,
+"pitch": 1.15
+},
+{
+"event": "abroad",
+"file": "stamp-thud",
+"db": -16
+},
+{
+"event": "wipe3",
+"file": "Synth Whoosh 3",
+"db": -18,
+"align": "peak"
+},
+{
+"event": "ten",
+"file": "coin-chime",
+"db": -16
+},
+{
+"event": "code",
+"file": "Synth Pop",
+"db": -19
+},
+{
+"event": "wipe4",
+"file": "Synth Whoosh 1",
+"db": -18,
+"align": "peak",
+"pitch": 1.1
+},
+{
+"event": "stock",
+"file": "stamp-thud",
+"db": -14
+},
+{
+"event": "packing",
+"file": "stamp-thud",
+"db": -14,
+"pitch": 1.08
+},
+{
+"event": "shipping",
+"file": "stamp-thud",
+"db": -14,
+"pitch": 1.16
+},
+{
+"event": "wipe5",
+"file": "Synth Whoosh 2",
+"db": -18,
+"align": "peak",
+"pitch": 0.95
+},
+{
+"event": "beown",
+"file": "Synth Soft Hit",
+"db": -16
+},
+{
+"event": "boss",
+"file": "coin-chime",
+"db": -20,
+"pitch": 1.2
+},
+{
+"event": "wipe6",
+"file": "Synth Whoosh 3",
+"db": -18,
+"align": "peak"
+},
+{
+"event": "jointhe",
+"file": "Synth Pop",
+"db": -19
+},
+{
+"event": "you",
+"file": "Synth Pop",
+"db": -17,
+"pitch": 1.25
+},
+{
+"event": "wipe7",
+"file": "Synth Whoosh 1",
+"db": -17,
+"align": "peak"
+},
+{
+"event": "logo",
+"file": "coin-chime",
+"db": -20,
+"pitch": 0.8
+},
+{
+"event": "apply",
+"file": "Synth Soft Hit",
+"db": -17
+},
+{
+"event": "type",
+"file": "type-click",
+"db": -22
+},
+{
+"event": "type",
+"offset": 0.12,
+"file": "type-click",
+"db": -22
+},
+{
+"event": "type",
+"offset": 0.25,
+"file": "type-click",
+"db": -22
+},
+{
+"event": "type",
+"offset": 0.4,
+"file": "type-click",
+"db": -22
+},
+{
+"event": "type",
+"offset": 0.55,
+"file": "type-click",
+"db": -22
+},
+{
+"event": "type",
+"offset": 0.7,
+"file": "type-click",
+"db": -22
+},
+{
+"event": "type",
+"offset": 0.85,
+"file": "type-click",
+"db": -22
+},
+{
+"event": "type",
+"offset": 1.0,
+"file": "type-click",
+"db": -22
+},
+{
+"event": "type",
+"offset": 1.15,
+"file": "type-click",
+"db": -22
+},
+{
+"event": "type",
+"offset": 1.3,
+"file": "type-click",
+"db": -22
+},
+{
+"at": 13.95,
+"file": "Synth Whoosh 3",
+"db": -24,
+"align": "peak",
+"pitch": 1.3,
+"lp": 7000
+},
+{
+"at": 14.85,
+"file": "Synth Whoosh 3",
+"db": -24,
+"align": "peak",
+"pitch": 1.3,
+"lp": 7000
+},
+{
+"at": 15.95,
+"file": "Synth Whoosh 3",
+"db": -24,
+"align": "peak",
+"pitch": 1.3,
+"lp": 7000
+},
+{
+"at": 16.75,
+"file": "Synth Pop",
+"db": -18,
+"pitch": 1.2
+}
+]
