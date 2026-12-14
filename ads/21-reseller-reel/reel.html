@@ -1,0 +1,115 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Kabogera resellers reel</title><style>
+@font-face { font-family: Serif; src: url("../../brand/fonts/PlayfairDisplay-latin.woff2"); font-weight: 400 900; }
+@font-face { font-family: Sans; src: url("../../brand/fonts/DMSans-latin.woff2"); font-weight: 100 1000; }
+@font-face { font-family: Anton; src: url("../../brand/fonts/Anton-normal-400.woff2"); }
+@font-face { font-family: Inst; font-style: italic; src: url("../../brand/fonts/InstrumentSerif-italic-400.woff2"); }
+@font-face { font-family: Mont; src: url("../../brand/fonts/Montserrat-normal-600.woff2"); font-weight: 600; }
+@font-face { font-family: Mont; src: url("../../brand/fonts/Montserrat-normal-800.woff2"); font-weight: 800; }
+html,body{margin:0;background:#000;height:100%} body{display:flex;align-items:center;justify-content:center} canvas{height:min(100vh,calc(100vw*16/9));aspect-ratio:9/16;display:block}
+</style></head><body><canvas id="c"></canvas><script src="lib.js"></script><script>
+// Kabogera resellers & affiliates reel. Beats follow the voiceover's word timings (VO placed at +0.3s).
+const LIL = '#cbb3e8', PUR = '#4a2370', GOLD = '#f3d58f', WHITE = '#ffffff';
+const S = [ // scene starts
+  { t: 0.0, f: sHiring }, { t: 2.25, f: sLooking }, { t: 5.75, f: sAbroad }, { t: 7.6, f: sEarn },
+  { t: 13.9, f: sNoStock }, { t: 17.25, f: sBoss }, { t: 20.75, f: sFamily }, { t: 22.85, f: sEnd } ];
+const END = 28.0, WIPE = 0.42;
+// --- helpers ------------------------------------------------------------------------------------
+function bg(c, key, t, t0, z0 = 1.06, z1 = 1.0, dur = 4) { const z = lerp(z0, z1, inOutSine(prog(t, t0, t0 + dur))); c.save(); c.translate(W / 2, H * 0.62); c.scale(z, z); c.translate(-W / 2, -H * 0.62); c.drawImage(IM[key], 0, 0, W, H); c.restore(); }
+function flat(c, col) { c.fillStyle = col; c.fillRect(0, 0, W, H); }
+// punchy pop: scale 1.35 -> 1 with overshoot, quick fade
+const outBack = k => { k = clamp01(k); const s = 1.9; return 1 + (s + 1) * Math.pow(k - 1, 3) + s * Math.pow(k - 1, 2); };
+function pop(c, str, x, y, t, t0, o = {}) {
+  const { size = 150, font = 'Anton', italic = false, col = WHITE, align = 'left', dur = 0.32, out = null } = o;
+  let k = prog(t, t0, t0 + dur); if (k <= 0) return; let a = clamp01(k * 2.2); if (out != null) a *= 1 - prog(t, out, out + 0.2);
+  if (a <= 0) return; const s = lerp(1.35, 1, outBack(k));
+  c.save(); c.globalAlpha = a; c.font = italic ? `italic 400 ${size}px Inst` : `400 ${size}px ${font}`; c.fillStyle = col; c.textAlign = align; c.textBaseline = 'alphabetic';
+  const w = c.measureText(str).width, ax = align === 'left' ? x + w / 2 : align === 'right' ? x - w / 2 : x;
+  c.translate(ax, y - size * 0.35); c.scale(s, s); c.translate(-ax, -(y - size * 0.35)); c.fillText(str, x, y); c.restore();
+}
+function small(c, str, x, y, t, t0, o = {}) { const { size = 30, col = WHITE, align = 'left', weight = 800, track = 0.16 } = o; const a = fadeUp(t, t0, 0.4); if (a <= 0) return;
+  c.save(); c.globalAlpha = a; c.font = `${weight} ${size}px Mont`; c.letterSpacing = (size * track) + 'px'; c.fillStyle = col; c.textAlign = align; c.fillText(str, x, y + (1 - a) * 16); c.restore(); }
+function chip(c, str, cx, cy, t, t0, fill = WHITE, ink = PUR, size = 40) { const k = prog(t, t0, t0 + 0.35); if (k <= 0) return; const s = outBack(k);
+  c.save(); c.font = `800 ${size}px Mont`; c.letterSpacing = '3px'; const w = c.measureText(str).width + 80, h = size * 2.1;
+  c.translate(cx, cy); c.scale(s, s); c.globalAlpha = clamp01(k * 3); rr(c, -w / 2, -h / 2, w, h, h / 2); c.fillStyle = fill; c.fill();
+  c.fillStyle = ink; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(str, 0, 3); c.restore(); }
+function sparkle(c, x, y, t, t0, r = 26) { const k = prog(t, t0, t0 + 0.7); if (k <= 0 || k >= 1) return; const e = Math.sin(k * Math.PI);
+  c.save(); c.translate(x, y); c.rotate(k * 1.2); star(c, 0, 0, r * e, GOLD, 0.22); c.restore(); }
+// --- scenes -------------------------------------------------------------------------------------
+function sHiring(c, t) { bg(c, 'megaphone', t, 0, 1.12, 1.0, 2.4);
+  small(c, 'RESELLERS & AFFILIATES WANTED', 80, 300, t, 0.15, { col: PUR, size: 28 });
+  pop(c, 'NOW HIRING', 76, 470, t, 0.35, { col: PUR, size: 170 });
+  pop(c, 'glow-getters.', 80, 610, t, 1.0, { italic: true, col: PUR, size: 150 });
+  [[930, 1120, 0.9], [990, 980, 1.2], [870, 1300, 1.5]].forEach(([x, y, t0]) => sparkle(c, x, y, t, t0, 34)); }
+function sLooking(c, t) { flat(c, PUR); const t0 = 2.25;
+  small(c, 'KABOGERA BEAUTY IS LOOKING FOR', W / 2, 640, t, t0 + 0.15, { align: 'center', col: GOLD, size: 30 });
+  pop(c, 'RESELLERS', W / 2, 900, t, 4.1, { align: 'center', size: 230 });
+  pop(c, '& affiliates', W / 2, 1100, t, 4.85, { align: 'center', italic: true, col: GOLD, size: 190 });
+  // product row slides up under the type
+  const k = outCubic(prog(t, t0 + 0.3, t0 + 1.1)); if (k > 0) { const items = ['soap', 'essence', 'serum', 'uv', 'cream'];
+        const hh = 250, ws = items.map(p => IM['c_' + p] ? IM['c_' + p].width * hh / IM['c_' + p].height : 0), gap = 28, tot = ws.reduce((u, v) => u + v, 0) + gap * 4; let xs = (W - tot) / 2; const X = ws.map(w => { const r = xs; xs += w + gap; return r; });
+    items.forEach((p, i) => { const img = IM['c_' + p]; if (!img) return; const h = hh, w = ws[i], x = X[i], y = 1220 + (1 - outCubic(prog(t, t0 + 0.3 + i * 0.08, t0 + 0.9 + i * 0.08))) * 500;
+      c.save(); c.globalAlpha = k; shadow(c, 'rgba(0,0,0,.35)', 30, 14); c.drawImage(img, x, y, w, h); c.restore(); }); } }
+function sAbroad(c, t) { const t0 = 5.75; bg(c, 'shop', t, t0, 1.1, 1.0, 2);
+  small(c, 'WE\'RE GROWING', 80, 300, t, t0 + 0.1, { col: PUR, size: 28 });
+  pop(c, 'Philippines', 76, 450, t, 5.85, { italic: true, col: PUR, size: 160 });
+  pop(c, '& ABROAD', 80, 610, t, 6.75, { col: PUR, size: 170 }); }
+function sEarn(c, t) { const t0 = 7.6; bg(c, 'coins', t, t0, 1.0, 1.08, 6.3);
+  small(c, 'AS AN AFFILIATE', 80, 290, t, 7.7, { col: GOLD, size: 30 });
+  // counter 0 -> 10%
+  const k = prog(t, 8.85, 9.45); if (k > 0) { const n = Math.round(10 * outCubic(k)), s = 1 + 0.12 * Math.sin(prog(t, 9.45, 9.75) * Math.PI);
+    c.save(); c.font = '400 330px Anton'; c.fillStyle = WHITE; c.translate(80, 760); c.scale(s, s); c.fillText(n + '%', 0, 0); c.restore(); }
+  pop(c, 'EARN', 84, 430, t, 8.6, { size: 150 });
+  pop(c, 'commission on qualifying purchases', 84, 850, t, 10.3, { italic: true, col: GOLD, size: 60, dur: 0.4 });
+  chip(c, 'WITH YOUR OWN PERSONAL CODE', W / 2, 1480, t, 12.4, GOLD, PUR, 32);
+  [[200, 820], [880, 900], [760, 760]].forEach(([x, y], i) => sparkle(c, x, y, t, 9.45 + i * 0.12, 36)); }
+function sNoStock(c, t) { const t0 = 13.9; bg(c, 'nostock', t, t0, 1.08, 1.0, 3.4);
+  const L = [['NO STOCK.', 14.25], ['NO PACKING.', 15.15], ['NO SHIPPING.', 16.25]];
+  L.forEach(([s, a], i) => { pop(c, s, 76, 360 + i * 150, t, a, { col: PUR, size: 150, dur: 0.22 });
+    // gold strike line draws after each stamp
+    const k = outCubic(prog(t, a + 0.25, a + 0.55)); if (k > 0) { c.save(); c.font = '400 150px Anton'; const w = c.measureText(s).width; c.strokeStyle = GOLD; c.lineWidth = 10; c.lineCap = 'round'; c.beginPath(); c.moveTo(80, 360 + i * 150 + 16); c.lineTo(80 + (w - 10) * k, 360 + i * 150 + 16); c.stroke(); c.restore(); } });
+  small(c, 'KABOGERA AFFILIATE PROGRAM', 80, 300 - 80, t, 14.0, { col: PUR, size: 26 }); }
+function sBoss(c, t) { const t0 = 17.25; bg(c, 'boss', t, t0, 1.12, 1.0, 3.5);
+  small(c, 'OR BECOME A RESELLER', W / 2, 300, t, 17.4, { align: 'center', col: GOLD, size: 30 });
+  pop(c, 'BE YOUR OWN', W / 2, 470, t, 18.65, { align: 'center', size: 160 });
+  pop(c, 'boss-ganda.', W / 2, 620, t, 19.75, { align: 'center', italic: true, col: GOLD, size: 160 });
+  [[540, 830], [470, 860], [610, 850]].forEach(([x, y], i) => sparkle(c, x, y, t, 19.9 + i * 0.1, 30)); }
+const PEOPLE = ['rein', 'icel', 'geneziel', 'arvin-jessa', null, 'coach-yeng', 'shaira', 'rowena', 'manilyn'];
+function sFamily(c, t) { const t0 = 20.75; flat(c, PUR);
+  pop(c, 'JOIN THE', W / 2, 420, t, 20.8, { align: 'center', size: 140 });
+  pop(c, 'Kabogera family.', W / 2, 560, t, 21.75, { align: 'center', italic: true, col: GOLD, size: 130 });
+  PEOPLE.forEach((p, i) => { const cx = 250 + (i % 3) * 290, cy = 820 + Math.floor(i / 3) * 290, k = prog(t, t0 + 0.05 + i * 0.07, t0 + 0.4 + i * 0.07); if (k <= 0) return; const s = outBack(k), r = 128;
+    c.save(); c.translate(cx, cy); c.scale(s, s);
+    if (p) { c.beginPath(); c.arc(0, 0, r, 0, TAU); c.save(); c.clip(); cover(c, IM['p_' + p], -r, -r, 2 * r, 2 * r, 0.5, 0.25); c.restore(); c.lineWidth = 6; c.strokeStyle = LIL; c.stroke(); }
+    else { c.setLineDash([16, 12]); c.lineWidth = 6; c.strokeStyle = GOLD; c.beginPath(); c.arc(0, 0, r, 0, TAU); c.stroke(); const y = prog(t, 21.9, 22.2);
+      if (y > 0) { c.globalAlpha = y; c.font = 'italic 400 96px Inst'; c.fillStyle = GOLD; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('You?', 0, 6); } }
+    c.restore(); }); }
+function sEnd(c, t) { const t0 = 22.85; flat(c, LIL);
+  const kl = outCubic(prog(t, t0 + 0.1, t0 + 0.8)); if (kl > 0) { c.save(); c.globalAlpha = kl; c.beginPath(); c.arc(W / 2, 520, 150 * (0.7 + 0.3 * kl), 0, TAU); c.fillStyle = WHITE; c.fill(); c.restore(); drawLogo(c, W / 2, 532, 270 * (0.7 + 0.3 * kl), kl); }
+  pop(c, 'MESSAGE OUR PAGE', W / 2, 860, t, 23.0, { align: 'center', col: PUR, size: 120 });
+  pop(c, 'to apply.', W / 2, 990, t, 24.3, { align: 'center', italic: true, col: PUR, size: 130 });
+  // Messenger-style bar typing the link
+  const kb = outCubic(prog(t, 24.9, 25.3)); if (kb > 0) { const url = 'm.me/kabogerabeautyofficial', n = Math.floor(url.length * prog(t, 25.3, 26.7));
+    c.save(); c.globalAlpha = kb; c.translate(0, (1 - kb) * 40); rr(c, 110, 1100, 860, 110, 55); c.fillStyle = WHITE; c.fill();
+    c.beginPath(); c.arc(175, 1155, 34, 0, TAU); c.fillStyle = PUR; c.fill(); c.fillStyle = WHITE; c.font = '800 34px Mont'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('✉', 175, 1157);
+    c.textAlign = 'left'; c.font = '600 40px Mont'; c.fillStyle = PUR; c.fillText(url.slice(0, n) + ((t * 2 | 0) % 2 && n < url.length ? '|' : ''), 230, 1158); c.restore(); }
+  small(c, 'RESELLERS & AFFILIATES · PHILIPPINES & ABROAD', W / 2, 1330, t, 26.6, { align: 'center', col: PUR, size: 24, track: 0.12 });
+  small(c, 'Affiliate approval and program terms apply.', W / 2, 1385, t, 26.8, { align: 'center', col: PUR, size: 22, weight: 600, track: 0.02 }); }
+// --- compositor: circular wipe between scenes -----------------------------------------------------
+function render(c, t) { let i = 0; while (i + 1 < S.length && t >= S[i + 1].t) i++;
+  const k = prog(t, S[i].t, S[i].t + WIPE);
+  if (i > 0 && k < 1) { S[i - 1].f(c, t); c.save(); c.beginPath(); c.arc(W / 2, H * 0.5, Math.hypot(W, H) * 0.55 * inOutCubic(k), 0, TAU); c.clip(); S[i].f(c, t); c.restore();
+    if (k > 0) { c.save(); c.lineWidth = 18; c.strokeStyle = GOLD; c.globalAlpha = 1 - k; c.beginPath(); c.arc(W / 2, H * 0.5, Math.hypot(W, H) * 0.55 * inOutCubic(k), 0, TAU); c.stroke(); c.restore(); } }
+  else S[i].f(c, t);
+  // gentle fade to black at the very end
+  const fo = prog(t, END - 0.5, END); if (fo > 0) { c.fillStyle = `rgba(0,0,0,${fo})`; c.fillRect(0, 0, W, H); } }
+const ASSETS = { megaphone: 'bg/megaphone.jpg', coins: 'bg/coins.jpg', nostock: 'bg/nostock.jpg', boss: 'bg/boss.jpg', shop: 'bg/shop.jpg' };
+['soap', 'essence', 'serum', 'uv', 'cream'].forEach(p => ASSETS['c_' + p] = '../09-holiday-concepts/cutouts/' + p + '.png');
+PEOPLE.filter(Boolean).forEach(p => ASSETS['p_' + p] = A + 'distributor-' + p + '.jpeg');
+const EV = [...S.slice(1).map((s, i) => ({ name: 'wipe' + (i + 1), t: s.t })),
+  { name: 'hiring', t: 0.35 }, { name: 'getters', t: 1.0 }, { name: 'resellers', t: 4.1 }, { name: 'affiliates', t: 4.85 }, { name: 'phil', t: 5.85 }, { name: 'abroad', t: 6.75 },
+  { name: 'ten', t: 9.45 }, { name: 'qual', t: 10.3 }, { name: 'code', t: 12.4 }, { name: 'stock', t: 14.25 }, { name: 'packing', t: 15.15 }, { name: 'shipping', t: 16.25 },
+  { name: 'beown', t: 18.65 }, { name: 'boss', t: 19.75 }, { name: 'jointhe', t: 20.8 }, { name: 'family', t: 21.75 }, { name: 'you', t: 21.9 },
+  { name: 'logo', t: 22.95 }, { name: 'msg', t: 23.0 }, { name: 'apply', t: 24.3 }, { name: 'bar', t: 24.9 }, { name: 'type', t: 25.3 }, { name: 'end', t: END }];
+const FONTS = Promise.all([document.fonts.load('400 80px Anton'), document.fonts.load('italic 400 80px Inst'), document.fonts.load('800 30px Mont'), document.fonts.load('600 30px Mont')]);
+boot(render, END, ASSETS, EV); window.ready = Promise.all([window.ready, FONTS]).then(() => true);
+</script></body></html>
