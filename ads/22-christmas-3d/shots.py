@@ -25,10 +25,10 @@ def soapshot():
     for x, y, h, r in [(-5.3, 4.5, 9.2, .16), (6.3, 5.5, 7.6, -.3)]: c = cane(h); c.location = (x, y, -.4); c.rotation_euler = (0, r, .3 if x < 0 else 2.7)
     for i, (x, y, z, r) in enumerate([(-6.6, 1.6, .5, 2.6), (7.0, 1.0, .5, .4), (-7.6, 3.4, 1.4, 2.2), (7.8, 3.2, 1.3, 1.0)]): o = link(bpy.data.objects.new('b', fir_branch(1., i))); o.location = (x, y, z); o.scale = [6.2]*3; o.rotation_euler = (.4, -.12, r)
     bauble(1.35, (-4.9, -1.0, 1.15), mat('bG', '#f0b95c', .14, metal=1)); bauble(1.0, (4.9, -1.5, .85), mat('bP', '#5a2391', .12, metal=.6, coat=1)); bokeh(34, 26, (2, 26), (-14, 14), 4, .22)
-    rng = np.random.default_rng(2); fk = [sphere(rng.uniform(.05, .2), (0, 0, 0), mat('snowb', '#ffffff', .8), None, 8) for _ in range(90)]; vv = [(rng.uniform(0, TAU), rng.uniform(2.5, 9), rng.uniform(4, 13)) for _ in fk]; fl = Flakes(130, ((-10, 10), (-12, 10), (-1, 18)), .06, 2, 2.4); cam = camera(30, 1.8)
+    rng = np.random.default_rng(2); fk = [sphere(rng.uniform(.018, .075), (0, 0, 0), mat('snowb', '#ffffff', .8), None, 8) for _ in range(260)]; vv = [(rng.uniform(0, TAU), rng.uniform(1.5, 10), rng.uniform(2, 12)) for _ in fk]; fl = Flakes(130, ((-10, 10), (-12, 10), (-1, 18)), .06, 2, 2.4); cam = camera(30, 1.8)
     def pose(t):
-        fl.pose(t); T = .34; z = 9*(1-prog(t, 0, T)**2) if t < T else .34*math.sin(prog(t, T, T+.3)*math.pi); k = outc(prog(t, T, T+.5)); p.location = (0, 0, z-.1); p.rotation_euler = (-.05*k, lerp(.3, .07, prog(t, 0, T+.2)), lerp(-.9, -.24, outc(prog(t, 0, 1.1)))+.1*prog(t, 0, 1.75))
-        for o, (a, vr, vz) in zip(fk, vv): u = t-T; o.hide_render = u <= 0; o.location = (math.cos(a)*(2.6+vr*u), math.sin(a)*(1.4+vr*u*.8), .5+vz*u-13*u*u)
+        fl.pose(t); T = .34; z = 9*(1-prog(t, 0, T)**2) if t < T else .34*math.sin(prog(t, T, T+.3)*math.pi); k = outc(prog(t, T, T+.5)); p.location = (0, 0, z-.3); p.rotation_euler = (-.05*k, lerp(.3, .07, prog(t, 0, T+.2)), lerp(-.9, -.24, outc(prog(t, 0, 1.1)))+.1*prog(t, 0, 1.75))
+        for o, (a, vr, vz) in zip(fk, vv): u = t-T; o.hide_render = u <= 0; o.location = (math.cos(a)*(2.6+vr*u), math.sin(a)*(1.5+vr*u*.8), .1+vz*u-13*u*u)
         look(cam, (lerp(-3, 1.2, ios(t/1.75)), -30+2*t/1.75, 6.8), (0, 0, 5.7), (0, -1.4, 4))
     return pose
 def rng_n(X, Y): return np.random.default_rng(9).normal(0, .015, X.shape)
