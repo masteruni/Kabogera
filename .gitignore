@@ -2,3 +2,7 @@ ads/*/audio/music-*.wav
 ads/*/audio/sfx/
 ads/*/out/sheet*.jpg
 ads/*/out/stills/
+ads/22-christmas-3d/frames/
+__pycache__/
+ads/22-christmas-3d/txt/
+ads/22-christmas-3d/seq
