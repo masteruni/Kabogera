@@ -1,0 +1,3 @@
+// node text.cjs <outdir> [frame ...]   -> transparent PNG text layer, one per frame
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const [o,...f]=process.argv.slice(2);fs.mkdirSync(o,{recursive:true});const N=f.length?f.map(Number):[...Array(454).keys()],b=await chromium.launch(),W=f.length?1:3;
+await Promise.all([...Array(W).keys()].map(async w=>{const p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/text.html');await p.evaluate(()=>document.fonts.ready);await p.evaluate(()=>{seek(5)});await p.waitForTimeout(300);for(let i=w;i<N.length;i+=W){await p.evaluate(t=>seek(t),N[i]/24);await p.screenshot({path:`${o}/${String(N[i]).padStart(4,'0')}.png`,omitBackground:true})}}));await b.close()})()
