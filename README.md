@@ -46,6 +46,7 @@ Illuminating UV Gel SPF 50, Renew & Resurfacing Night Cream).
 | 21 | Resellers & affiliates Reel: now hiring, earn 10%, no stock, boss-ganda, family, message us | Reel 9:16, 28s, VO + music + SFX | v1, waiting for notes |
 | 22 | Christmas 3D Reel: gift box burst, five products in 3D (snow, baubles, snow globe, parol, Santa hat), tree finale, message us | Reel 9:16, 19s, VO + music + SFX | v1, waiting for notes |
 | 23 | Christmas 3D Reel in three.js, one continuous shot: gold ribbon unwraps around a giant tree past all five products, star lights up, snow finale | Reel 9:16, 19s, VO + music + SFX | v1, waiting for notes |
+| 24 | Testimonials carousel, "Sila na ang magsasalita ✨": cover, 4 customers, your turn | 6 slides (1080×1350) | DRAFT, do not post: needs before/after photos, weeks and written OK per customer |
 
 ## Ad 01 · Partners abroad
 - `storyboard.html/.png` — approved storyboard. `ad.html` — the animation (all beat times in the `B` block at the top).

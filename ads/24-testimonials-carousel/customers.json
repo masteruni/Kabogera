@@ -1,0 +1,6 @@
+[
+  {"id": "abbie", "name": "Abbie", "role": "Customer", "product": "Perfect Bar Soap", "cutout": "soap", "weeks": null, "quote": "Ok Naman po madam effective sya, maganda po madam!", "consent": null},
+  {"id": "lovely", "name": "Lovely", "role": "Customer", "product": "Perfect Skin Essentials Set", "cutout": "set", "weeks": null, "quote": "…npaka soft ung face ko at nagkuminang din…", "consent": null},
+  {"id": "roselyn", "name": "Roselyn", "role": "Customer & Kabogera affiliate", "product": "Perfect Skin Essentials Set", "cutout": "set", "weeks": null, "quote": "Dami ko nang na-try, dito ako mas hiyang.", "consent": null},
+  {"id": "jonalyn", "name": "Jonalyn", "role": "Customer & Kabogera reseller", "product": "Perfect Skin Essentials Set", "cutout": "set", "weeks": null, "quote": "Ma’am mapapa wooow Ako sa essential set 🥰💜", "consent": null}
+]
