@@ -1,0 +1,5 @@
+// node render.cjs [art dir]   html -> final/*.png
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path'); const alt = process.argv[2];
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1350 } }); p.on('requestfailed', r => { console.log('MISSING', r.url()); process.exitCode = 1; });
+  if (alt) await p.route(/\/art\/\w+\.png$/, r => r.fulfill({ body: fs.readFileSync(path.join(alt, path.basename(r.request().url()))), contentType: 'image/png' }));
+  for (const f of fs.readdirSync(__dirname).filter(f => /^\d\d-.*html$/.test(f)).sort()) { await p.goto('file://'+path.join(__dirname, f)); await p.evaluate(() => document.fonts.ready); await p.waitForLoadState('networkidle'); const w = await p.evaluate(() => [...document.querySelectorAll('.h')].map(h => { const r = document.createRange(); r.selectNodeContents(h); const q = r.getBoundingClientRect(); return [q.left|0, q.right|0]; })); console.log(f, JSON.stringify(w)); await p.locator('#post').screenshot({ path: `${__dirname}/final/${f.replace('.html', '.png')}` }); } await b.close(); })();
