@@ -47,7 +47,8 @@ Illuminating UV Gel SPF 50, Renew & Resurfacing Night Cream).
 | 22 | Christmas 3D Reel: gift box burst, five products in 3D (snow, baubles, snow globe, parol, Santa hat), tree finale, message us | Reel 9:16, 19s, VO + music + SFX | v1, waiting for notes |
 | 23 | Christmas 3D Reel in three.js, one continuous shot: gold ribbon unwraps around a giant tree past all five products, star lights up, snow finale | Reel 9:16, 19s, VO + music + SFX | v1, waiting for notes |
 | 24 | Testimonials carousel, "Sila na ang magsasalita ✨": cover, 4 customers, your turn | 6 slides (1080×1350) | DRAFT, do not post: needs before/after photos, weeks and written OK per customer |
-| 25 | New Year statics (products in 3D, three.js, no AI images): Bagong taon, Full signal, Kahit maulap SPF, Umaga/Gabi, Aling step, Reset na | 6 feed posts (1080×1350) | v1, waiting for notes |
+| 25 | New Year statics (products in 3D, three.js, no AI images): Bagong taon, Full signal, Kahit maulap SPF, Umaga/Gabi, Aling step, Reset na | 6 feed posts (1080×1350) | replaced by 26 (client wanted more premium) |
+| 26 | New Year statics, premium version (studio-lit 3D sets, no AI images): Bagong taon, Limang hakbang, Kahit maulap SPF, Umaga/Gabi, Aling step, Reset na | 6 feed posts (1080×1350) | v1, waiting for notes |
 
 ## Ad 01 · Partners abroad
 - `storyboard.html/.png` — approved storyboard. `ad.html` — the animation (all beat times in the `B` block at the top).
