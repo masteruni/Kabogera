@@ -49,6 +49,7 @@ Illuminating UV Gel SPF 50, Renew & Resurfacing Night Cream).
 | 24 | Testimonials carousel, "Sila na ang magsasalita ✨": cover, 4 customers, your turn | 6 slides (1080×1350) | DRAFT, do not post: needs before/after photos, weeks and written OK per customer |
 | 25 | New Year statics (products in 3D, three.js, no AI images): Bagong taon, Full signal, Kahit maulap SPF, Umaga/Gabi, Aling step, Reset na | 6 feed posts (1080×1350) | replaced by 26 (client wanted more premium) |
 | 26 | New Year statics, premium version (studio-lit 3D sets, no AI images): Bagong taon, Limang hakbang, Kahit maulap SPF, Umaga/Gabi, Aling step, Reset na | 6 feed posts (1080×1350) | v1, waiting for notes |
+| 27 | Happy New Year countdown reel (3D): 5-4-3-2-1, one product per number, midnight 2027 reveal, voice + music + effects | 16 s reel (1080×1920) | in production |
 
 ## Ad 01 · Partners abroad
 - `storyboard.html/.png` — approved storyboard. `ad.html` — the animation (all beat times in the `B` block at the top).
